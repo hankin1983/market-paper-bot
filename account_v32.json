@@ -3,8 +3,22 @@
   "mode": "PAPER",
   "currency": "GBP",
   "starting_balance": 30.0,
-  "cash_balance": 28.14657308,
-  "open_positions": [],
+  "cash_balance": 23.14657308,
+  "open_positions": [
+    {
+      "strategy": "scoring-v3.2",
+      "symbol": "LINK",
+      "opened_at": "2026-11-29T18:45:29.145559+00:00",
+      "entry_price": 7.09,
+      "entry_fee": 0.02,
+      "entry_spread_cost": 0.0021071932299013495,
+      "quantity": 0.7023977433004233,
+      "cost": 5.0,
+      "peak_bid": 7.084,
+      "stop_price": 6.91275,
+      "target_price": 7.444500000000001
+    }
+  ],
   "closed_trades": [
     {
       "strategy": "scoring-v3.2",
@@ -728,8 +742,8 @@
     }
   ],
   "started_at": "2026-11-14T18:57:28.905090+00:00",
-  "last_scan": "2026-11-29T10:12:55.620600+00:00",
-  "last_entry_slot": 997748,
+  "last_scan": "2026-11-29T18:45:29.145559+00:00",
+  "last_entry_slot": 997765,
   "comparison": {
     "baseline": {
       "start": 26.63750039,
@@ -745,13 +759,13 @@
       "start": 30.0,
       "peak": 30.0,
       "max_drawdown": 0.09310034666587474,
-      "return": -0.06178089733333336,
+      "return": -0.06325148163046534,
       "closed_trades": 36,
       "win_rate": 0.3611111111111111,
-      "fees": 1.4354480846749076,
-      "spread_cost": 0.12192424670024239
+      "fees": 1.4554480846749076,
+      "spread_cost": 0.12403143993014375
     },
-    "marked_at": "2026-11-29T10:12:55.620600+00:00",
+    "marked_at": "2026-11-29T18:45:29.145559+00:00",
     "sample": "collecting"
   }
 }
