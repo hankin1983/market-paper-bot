@@ -21,6 +21,8 @@ TAKE_PROFIT = 0.05
 TRAIL_TRIGGER = 0.03
 TRAIL_DISTANCE = 0.02
 MAX_HOLD = timedelta(hours=24)
+REVISION = "closed-candle-confirmation-v1"
+EXPECTED_SCAN_SECONDS = 15 * 60
 
 
 def finite(value, minimum=0):
@@ -36,9 +38,9 @@ def candles_from_response(payload, now):
     rows, = (rows for key, rows in payload["result"].items() if key != "last")
     # Kraken always includes its still-forming candle last. Validate only the
     # fixed lookback, so each scan uses the same RSI initialization window.
-    rows = rows[:-1][-TREND_PERIOD:]
+    rows = rows[:-1][-(TREND_PERIOD + 1):]
     latest = int(now.timestamp()) // INTERVAL * INTERVAL - INTERVAL
-    expected = list(range(latest - (TREND_PERIOD - 1) * INTERVAL, latest + 1, INTERVAL))
+    expected = list(range(latest - TREND_PERIOD * INTERVAL, latest + 1, INTERVAL))
     if [row[0] for row in rows] != expected:
         raise ValueError("Missing, stale or unordered closed candles")
     closes = [finite(row[4]) for row in rows]
@@ -96,6 +98,21 @@ def entry_filters(candles, prices, btc_candles, symbol):
     }
 
 
+def confirmed_entry_filters(candles, prices, btc_candles, symbol):
+    """Require the same entry rules on two consecutive completed candles."""
+    if any(len(values) != TREND_PERIOD + 1 for values in candles):
+        raise ValueError("Two confirmation windows require 51 closed candles")
+    if btc_candles is not None and any(len(v) != TREND_PERIOD + 1 for v in btc_candles):
+        raise ValueError("Incomplete Bitcoin confirmation history")
+    result = {}
+    for label, window in (("previous", slice(None, -1)), ("latest", slice(1, None))):
+        selected = tuple(values[window] for values in candles)
+        btc = tuple(values[window] for values in btc_candles) if btc_candles else None
+        result.update({f"{label}_{key}": value for key, value in
+                       entry_filters(selected, prices, btc, symbol).items()})
+    return result
+
+
 def initial_account(starting_balance, now):
     return {
         "strategy": STRATEGY,
@@ -146,6 +163,7 @@ def open_trade(account, symbol, prices, now):
     account["open_positions"].append({
         "strategy": STRATEGY,
         "symbol": symbol,
+        "revision": REVISION,
         "opened_at": now.isoformat(),
         "entry_price": entry,
         "entry_fee": fee,
@@ -228,17 +246,34 @@ def report(account, baseline, quotes, now):
 def run(account, baseline, quotes, now, get_candles=fetch_candles):
     if account["last_scan"] and now <= bot.parse_time(account["last_scan"]):
         return
+    previous_scan = account.get("last_scan")
+    gap = (now - bot.parse_time(previous_scan)).total_seconds() if previous_scan else None
+    health = account.setdefault("scan_health", {})
+    health.update(last_gap_seconds=gap, expected_scan_seconds=EXPECTED_SCAN_SECONDS)
+    if gap is not None and gap > 2 * EXPECTED_SCAN_SECONDS:
+        health["long_gap_count"] = health.get("long_gap_count", 0) + 1
+        health["max_gap_seconds"] = max(health.get("max_gap_seconds", 0), gap)
+        print(f"SCAN GAP: {gap / 60:.1f} minutes; exits use current quotes, no historical fills")
+    if account.get("active_revision") != REVISION:
+        account["active_revision"] = REVISION
+        account.setdefault("revision_history", []).append({
+            "revision": REVISION, "started_at": now.isoformat(),
+            "closed_trades_at_start": len(account["closed_trades"]),
+            "equity_at_start": marked_equity(account, quotes),
+        })
+    # Exits must not depend on successful entry data or comparison initialization.
+    manage_exits(account, quotes, now)
     # Establish the paired equity baseline before any v3.2 fills. Wait for a
     # complete baseline mark if the original bot has an unquoted open position.
     if not account["comparison"]["baseline"]:
         equity = marked_equity(baseline, quotes)
         if equity is None:
             print("Waiting for quotes to establish the initial comparison.")
+            account["last_scan"] = now.isoformat()
             return
         update_equity(account["comparison"]["baseline"], equity)
         update_equity(account["comparison"]["v32"], account["starting_balance"])
 
-    manage_exits(account, quotes, now)
     slot = int(now.timestamp()) // INTERVAL
     if account["last_entry_slot"] != slot and account["cash_balance"] >= bot.TRADE_SIZE:
         candidates = [
@@ -259,12 +294,12 @@ def run(account, baseline, quotes, now, get_candles=fetch_candles):
         for symbol in candidates:
             if account["cash_balance"] < bot.TRADE_SIZE:
                 break
-            if btc is None or (symbol != "BTC" and not above_average(btc)):
+            if btc is None:
                 break
             candles = btc if symbol == "BTC" else load(symbol)
             if candles is None:
                 continue
-            filters = entry_filters(candles, quotes[symbol], btc, symbol)
+            filters = confirmed_entry_filters(candles, quotes[symbol], btc, symbol)
             failed = [name for name, passed in filters.items() if not passed]
             if failed:
                 print(f"{symbol}: Entry filters failed: {', '.join(failed)}")
