@@ -3,37 +3,8 @@
   "mode": "PAPER",
   "currency": "GBP",
   "starting_balance": 30.0,
-  "cash_balance": 17.96533627,
-  "open_positions": [
-    {
-      "strategy": "scoring-v3.2",
-      "symbol": "BTC",
-      "revision": "closed-candle-confirmation-v1",
-      "opened_at": "2026-12-06T11:08:32.922050+00:00",
-      "entry_price": 34995.6,
-      "entry_fee": 0.02,
-      "entry_spread_cost": 0.002241281761135686,
-      "quantity": 0.00014230360388163085,
-      "cost": 5.0,
-      "peak_bid": 35560.3,
-      "stop_price": 34120.71,
-      "target_price": 36745.38
-    },
-    {
-      "strategy": "scoring-v3.2",
-      "symbol": "XRP",
-      "revision": "closed-candle-confirmation-v1",
-      "opened_at": "2026-12-06T11:08:32.922050+00:00",
-      "entry_price": 0.58326,
-      "entry_fee": 0.02,
-      "entry_spread_cost": 0.006104824606522144,
-      "quantity": 8.53821623289785,
-      "cost": 5.0,
-      "peak_bid": 0.59243,
-      "stop_price": 0.5686785,
-      "target_price": 0.612423
-    }
-  ],
+  "cash_balance": 28.47499794,
+  "open_positions": [],
   "closed_trades": [
     {
       "strategy": "scoring-v3.2",
@@ -774,11 +745,53 @@
       "proceeds": 4.818763193229902,
       "profit": -0.181236806770098,
       "reason": "STOP LOSS"
+    },
+    {
+      "strategy": "scoring-v3.2",
+      "symbol": "BTC",
+      "revision": "closed-candle-confirmation-v1",
+      "opened_at": "2026-12-06T11:08:32.922050+00:00",
+      "entry_price": 34995.6,
+      "entry_fee": 0.02,
+      "entry_spread_cost": 0.002241281761135686,
+      "quantity": 0.00014230360388163085,
+      "cost": 5.0,
+      "peak_bid": 36814.8,
+      "stop_price": 34120.71,
+      "target_price": 36745.38,
+      "exit_spread_cost": 0.0009249734252306006,
+      "closed_at": "2026-12-07T10:29:00.830659+00:00",
+      "exit_price": 36814.8,
+      "exit_fee": 0.02095551486472586,
+      "proceeds": 5.217923201316738,
+      "profit": 0.21792320131673826,
+      "reason": "TAKE PROFIT"
+    },
+    {
+      "strategy": "scoring-v3.2",
+      "symbol": "XRP",
+      "revision": "closed-candle-confirmation-v1",
+      "opened_at": "2026-12-06T11:08:32.922050+00:00",
+      "entry_price": 0.58326,
+      "entry_fee": 0.02,
+      "entry_spread_cost": 0.006104824606522144,
+      "quantity": 8.53821623289785,
+      "cost": 5.0,
+      "peak_bid": 0.62226,
+      "stop_price": 0.5686785,
+      "target_price": 0.612423,
+      "exit_spread_cost": 0.005208311902067684,
+      "closed_at": "2026-12-07T10:29:00.830659+00:00",
+      "exit_price": 0.62226,
+      "exit_fee": 0.021251961732332066,
+      "proceeds": 5.291738471350684,
+      "profit": 0.2917384713506843,
+      "reason": "TAKE PROFIT"
     }
   ],
   "started_at": "2026-11-14T18:57:28.905090+00:00",
-  "last_scan": "2026-12-07T01:28:17.703377+00:00",
-  "last_entry_slot": 998114,
+  "last_scan": "2026-12-07T10:29:00.830659+00:00",
+  "last_entry_slot": 998132,
   "comparison": {
     "baseline": {
       "start": 26.63750039,
@@ -794,19 +807,19 @@
       "start": 30.0,
       "peak": 30.0,
       "max_drawdown": 0.09310034666587474,
-      "return": -0.06638875115499077,
-      "closed_trades": 37,
-      "win_rate": 0.35135135135135137,
-      "fees": 1.514800547298321,
-      "spread_cost": 0.13378234178440257
+      "return": -0.05083340199999997,
+      "closed_trades": 39,
+      "win_rate": 0.38461538461538464,
+      "fees": 1.5570080238953787,
+      "spread_cost": 0.13991562711170086
     },
-    "marked_at": "2026-12-07T01:28:17.703377+00:00",
+    "marked_at": "2026-12-07T10:29:00.830659+00:00",
     "sample": "collecting"
   },
   "scan_health": {
-    "last_gap_seconds": 21875.439161,
+    "last_gap_seconds": 32443.127282,
     "expected_scan_seconds": 900,
-    "long_gap_count": 11,
+    "long_gap_count": 12,
     "max_gap_seconds": 95309.724243
   },
   "active_revision": "closed-candle-confirmation-v1",
