@@ -790,8 +790,8 @@
     }
   ],
   "started_at": "2026-11-14T18:57:28.905090+00:00",
-  "last_scan": "2026-12-20T10:57:06.030562+00:00",
-  "last_entry_slot": 998757,
+  "last_scan": "2026-12-20T16:04:15.074886+00:00",
+  "last_entry_slot": 998768,
   "comparison": {
     "baseline": {
       "start": 26.63750039,
@@ -813,13 +813,13 @@
       "fees": 1.5570080238953787,
       "spread_cost": 0.13991562711170086
     },
-    "marked_at": "2026-12-20T10:57:06.030562+00:00",
+    "marked_at": "2026-12-20T16:04:15.074886+00:00",
     "sample": "collecting"
   },
   "scan_health": {
-    "last_gap_seconds": 20250.201726,
+    "last_gap_seconds": 18429.044324,
     "expected_scan_seconds": 900,
-    "long_gap_count": 46,
+    "long_gap_count": 47,
     "max_gap_seconds": 95309.724243
   },
   "active_revision": "closed-candle-confirmation-v1",
