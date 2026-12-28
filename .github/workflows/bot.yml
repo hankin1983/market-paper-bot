@@ -4,7 +4,7 @@ name: Kraken Paper Trading Bot
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '2/5 * * * *'
 
 permissions:
   contents: write
